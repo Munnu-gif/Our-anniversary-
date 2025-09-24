@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Anniversary Wish for My Princess! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6f91; /* A lovely pink */
+            --secondary-color: #ff9a8d; /* A complementary peach */
+            --text-color: #333;
+            --light-text-color: #f8f8f8;
+            --background-gradient-start: #ffe0f0; /* Soft pink start */
+            --background-gradient-end: #fff0f5; /* Even softer pink end */
+            --card-background: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --overlay-bg: rgba(0, 0, 0, 0.6);
+            --glow-color: #ffbbdd; /* For glowing effects */
+            --accent-gold: #FFD700; /* For a touch of sparkle */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--background-gradient-start), var(--background-gradient-end));
+            color: var(--text-color);
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            overflow-y: auto; /* Allow vertical scroll for longer content */
+            position: relative;
+        }
+
+        /* Overlay for modals */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Name Input Popup */
+        .name-input-popup {
+            background: var(--card-background);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+        }
+        .overlay.active .name-input-popup {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .name-input-popup h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+        .name-input-popup input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            font-size: 1.1em;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .name-input-popup input[type="text"]:focus {
+            border-color: var(--primary-color);
+        }
+        .name-input-popup button {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .name-input-popup button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        .name-input-popup .error-message {
+            color: rgb(220, 50, 50);
+            margin-top: 10px;
+            font-size: 0.9em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .name-input-popup .error-message.show {
+            opacity: 1;
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 50px; /* Space between sections */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px;
+            min-height: 100vh; /* Ensure it takes full height for content */
+        }
+        .main-content.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 25px;
+            padding: 40px;
+            background: var(--card-background);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out 0.5s, transform 0.8s ease-out 0.5s;
+        }
+        .main-content.active .intro-section {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .intro-section h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px var(--glow-color);
+        }
+        .intro-section p {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 0;
+        }
+        .intro-image-wrapper {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .intro-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: zoomIn 5s ease-in-out infinite alternate;
+        }
+        @keyframes zoomIn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .action-button {
+            background-color: var(--secondary-color);
+            color: var(--light-text-color);
+            padding: 15px 35px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        .action-button:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Anniversary Letter Section (Modal) */
+        .anniversary-letter-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: clamp(300px, 80vw, 700px);
+            max-height: 90vh;
+            background: var(--card-background);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px var(--shadow-color);
+            text-align: center;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s ease-out;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border: 3px solid var(--primary-color);
+        }
+        .anniversary-letter-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .anniversary-letter-container h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        .anniversary-letter-container h2 {
+            color: var(--secondary-color);
+            font-size: 1.6em;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .anniversary-letter-container p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .anniversary-letter-container .message {
+            margin-top: 30px;
+            font-style: italic;
+            color: #555;
+            text-align: right;
+            margin-bottom: 30px;
+        }
+        .anniversary-letter-container.closing {
+            transform: translate(100vw, -50%) scale(0.5);
+            opacity: 0;
+        }
+
+
+        /* Memory Lane Section */
+        .memory-lane-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 40px 20px;
+            background: var(--card-background);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            max-width: 600px;
+            width: 90%;
+            border: 2px solid var(--secondary-color);
+        }
+        .memory-lane-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .memory-lane-section h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .memory-items-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+        .memory-item {
+            background-color: #fff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: left;
+            font-size: 1em;
+            color: #444;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            border-left: 5px solid var(--secondary-color);
+        }
+        .memory-item.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .memory-item strong {
+            color: var(--primary-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Grand Finale Section */
+        .grand-finale-container {
+            margin-top: 60px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            max-width: 700px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            padding: 40px 20px;
+            background: var(--card-background);
+            border-radius: 15px;
+            box-shadow: 0 15px 40px var(--shadow-color);
+            border: 3px solid var(--primary-color);
+        }
+        .grand-finale-container.active {
+            opacity: 1;
+        }
+
+        .romantic-intro-finale {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            font-size: 2.8em;
+            margin-bottom: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .final-anniversary-wish-text {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            font-size: 3.2em;
+            text-shadow: 0 0 12px var(--glow-color), 0 0 25px var(--glow-color);
+            line-height: 1.2;
+            margin: 20px 0;
+            transition: opacity 1s ease-in-out, transform 1s ease-out;
+        }
+
+        .final-romantic-message {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #444;
+            text-align: center;
+            max-width: 550px;
+            margin: 0 auto;
+            transition: opacity 1s ease-in-out, transform 1s ease-out;
+        }
+        .final-romantic-message p {
+            margin-bottom: 1em;
+        }
+        .final-romantic-message .special-emphasis {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-style: italic;
+            margin-top: 25px;
+        }
+        .final-romantic-message .author-finale {
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            color: var(--primary-color);
+        }
+
+        /* Decorations (Hearts) */
+        .decorations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .heart {
+            position: absolute;
+            background-color: var(--primary-color);
+            transform: rotate(-45deg);
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.7;
+            box-shadow: 0 0 8px var(--glow-color); /* Initial glow */
+            filter: brightness(1);
+            transition: filter 0.5s ease-in-out;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+        .heart::before { top: -50%; left: 0; }
+        .heart::after { left: 50%; top: 0; }
+
+        .heart:nth-child(1) { width: 30px; height: 30px; top: 10%; left: 15%; animation-delay: 0s; }
+        .heart:nth-child(2) { width: 20px; height: 20px; top: 30%; left: 80%; animation-delay: 1.5s; opacity: 0.6; }
+        .heart:nth-child(3) { width: 40px; height: 40px; top: 60%; left: 5%; animation-delay: 3s; opacity: 0.8; }
+        .heart:nth-child(4) { width: 25px; height: 25px; top: 85%; left: 70%; animation-delay: 4.5s; opacity: 0.5; }
+        .heart:nth-child(5) { width: 35px; height: 35px; top: 5%; left: 50%; animation-delay: 2s; opacity: 0.75; }
+        .heart:nth-child(6) { width: 28px; height: 28px; top: 45%; left: 20%; animation-delay: 1s; opacity: 0.65; }
+        .heart:nth-child(7) { width: 33px; height: 33px; top: 70%; left: 90%; animation-delay: 3.5s; opacity: 0.7; }
+        .heart:nth-child(8) { width: 22px; height: 22px; top: 20%; left: 60%; animation-delay: 5s; opacity: 0.55; }
+        .heart:nth-child(9) { width: 27px; height: 27px; top: 55%; left: 40%; animation-delay: 2.5s; opacity: 0.6; }
+        .heart:nth-child(10) { width: 32px; height: 32px; top: 18%; left: 30%; animation-delay: 4s; opacity: 0.7; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(-45deg); }
+            50% { transform: translateY(-20px) rotate(-45deg); }
+            100% { transform: translateY(0px) rotate(-45deg); }
+        }
+
+        @keyframes heartPulseGlow {
+            0% { box-shadow: 0 0 8px var(--glow-color); filter: brightness(1); }
+            50% { box-shadow: 0 0 15px var(--glow-color), 0 0 25px var(--glow-color); filter: brightness(1.5); }
+            100% { box-shadow: 0 0 8px var(--glow-color); filter: brightness(1); }
+        }
+        .heart.sparkle {
+            animation: float 6s infinite ease-in-out, heartPulseGlow 2s infinite alternate ease-in-out;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .name-input-popup { padding: 30px; }
+            .name-input-popup h3 { font-size: 1.8em; }
+            .intro-section { padding: 30px; gap: 20px; }
+            .intro-section h2 { font-size: 2.2em; }
+            .intro-section p { font-size: 1em; }
+            .intro-image-wrapper { width: 200px; height: 200px; }
+            .action-button { padding: 12px 25px; font-size: 1em; }
+            .anniversary-letter-container { padding: 30px; }
+            .anniversary-letter-container h1 { font-size: 2.2em; }
+            .anniversary-letter-container h2 { font-size: 1.4em; }
+            .anniversary-letter-container p { font-size: 0.95em; }
+            .memory-lane-section { padding: 30px; }
+            .memory-lane-section h3 { font-size: 2em; }
+            .memory-item { font-size: 0.9em; }
+            .grand-finale-container { padding: 30px; }
+            .romantic-intro-finale { font-size: 2.2em; }
+            .final-anniversary-wish-text { font-size: 2.5em; margin-top: 30px; }
+            .final-romantic-message { font-size: 1em; }
+            .final-romantic-message .author-finale { font-size: 1.2em; }
+        }
+
+        @media (max-width: 480px) {
+            .name-input-popup { padding: 20px; }
+            .name-input-popup h3 { font-size: 1.5em; }
+            .intro-section { padding: 20px; gap: 15px; }
+            .intro-section h2 { font-size: 1.8em; }
+            .intro-section p { font-size: 0.9em; }
+            .intro-image-wrapper { width: 150px; height: 150px; }
+            .anniversary-letter-container { padding: 20px; }
+            .anniversary-letter-container h1 { font-size: 1.8em; }
+            .anniversary-letter-container h2 { font-size: 1.2em; }
+            .memory-lane-section { padding: 20px; }
+            .memory-lane-section h3 { font-size: 1.8em; }
+            .romantic-intro-finale { font-size: 1.8em; }
+            .final-anniversary-wish-text { font-size: 2em; margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorations">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Name Input Overlay -->
+    <div id="nameOverlay" class="overlay active">
+        <div class="name-input-popup">
+            <h3>Our Anniversary Journey Begins... ✨</h3>
+            <p>Please enter your special name, my love, to unlock our celebration! ❤️</p>
+            <input type="text" id="gfNameInput" placeholder="Enter your name...">
+            <button id="submitNameButton">Enter</button>
+            <p id="errorMessage" class="error-message">That's not it! Try again, my dear Princess. 😉</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+        <!-- Intro Section -->
+        <div id="introSection" class="intro-section">
+            <h2 id="introGreeting">Happy Anniversary, My Dearest <span id="displayGfNameIntro"></span>!</h2>
+            <p>Today, <span class="date-highlight">September 27, 2025</span>, we celebrate our beautiful journey! 🥂</p>
+            <div class="intro-image-wrapper">
+                <img src="https://i.ibb.co/L89DqjY/romantic-couple.jpg" alt="Romantic Couple" class="intro-image">
+            </div>
+            <button id="startJourneyButton" class="action-button">Unwrap Our Love Story! 💖</button>
+        </div>
+
+        <!-- Anniversary Letter Section (Hidden initially) -->
+        <div id="anniversaryLetterContainer" class="anniversary-letter-container">
+            <h1>My Heart's Confession... 🌹</h1>
+            <h2>To the one who stole my heart, <span id="displayGfNameLetter"></span>!</h2>
+            <p>
+                As we mark another year of our incredible journey, my love for you shines brighter than ever.
+                Every moment with you is a cherished memory, a testament to the beautiful bond we share.
+                Our love story is a true 'Amar Prem' – an immortal love that grows with every sunrise. ✨
+            </p>
+            <p>
+                You are my 'Jeevan Saathi', the companion of my life, and I cherish every step we've taken.
+                Thank you for your warmth, your understanding, and for filling my world with boundless joy.
+                With you, even the simplest days feel like a grand celebration. 💑
+            </p>
+            <p>
+                May our future always be filled with 'Har pal Haseen, Har lamha Khoobsurat' – every moment beautiful, every instant lovely.
+                Here's to a lifetime more of shared dreams, endless laughter, and a love that knows no bounds.
+                You are my everything, Jana! 💖
+            </p>
+            <div class="message">
+                With all my eternal love, Fi amanillah 👀<br>
+                Your [Faiba]
+            </div>
+            <button id="closeLetterButton" class="action-button">Keep Exploring Our Journey! ➡️</button>
+        </div>
+
+        <!-- Memory Lane Section -->
+        <div id="memoryLaneSection" class="memory-lane-section">
+            <h3>Our Journey in Memories... 🗓️</h3>
+            <p>Each click reveals a precious moment from our time together! 🥰</p>
+            <button id="revealMemoryButton" class="action-button">Explore Our Memories</button>
+            <div id="memoryItemsContainer" class="memory-items-container">
+                <!-- Memory items will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Grand Finale Section -->
+        <div id="grandFinaleContainer" class="grand-finale-container">
+            <h2 id="romanticIntroFinale" class="romantic-intro-finale" style="opacity:0;">And now, my dearest <span id="displayGfNameFinale"></span>, a promise for our forever... 💍</h2>
+            <p id="anniversaryWish" class="final-anniversary-wish-text" style="opacity:0;">Happy Anniversary, Munnu Jii! ❤️ To our endless love story!</p>
+
+            <button id="unveilPromiseButton" class="action-button" style="opacity:0; pointer-events: none;">Unveil Our Forever Promise 💖</button>
+
+            <div id="finalRomanticMessage" class="final-romantic-message" style="opacity:0; transform: scale(0.9);">
+                <p>
+                    My heart, this anniversary marks not just time, but the depth and beauty of the universe we've built together.
+                    You are the sun that lights my days and the moon that graces my nights. With you, I am home. 🏡
+                </p>
+                <p class="special-emphasis">
+                    I promise to cherish you, to inspire you, and to grow with you through every season of life.
+                    My love, my soul, my everything – let's continue writing our epic tale,
+                    a saga of two hearts eternally intertwined. You are my destiny, my forever, my only one. ♾️
+                </p>
+                <p class="author-finale">
+                    With all my soul and an eternity of love, <br>
+                    Your [Miya jii 💗✨]
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const gfNameInput = document.getElementById('gfNameInput');
+        const submitNameButton = document.getElementById('submitNameButton');
+        const nameOverlay = document.getElementById('nameOverlay');
+        const errorMessage = document.getElementById('errorMessage');
+        const mainContent = document.getElementById('mainContent');
+
+        const introSection = document.getElementById('introSection');
+        const displayGfNameIntro = document.getElementById('displayGfNameIntro');
+        const startJourneyButton = document.getElementById('startJourneyButton');
+
+        const anniversaryLetterContainer = document.getElementById('anniversaryLetterContainer');
+        const displayGfNameLetter = document.getElementById('displayGfNameLetter');
+        const closeLetterButton = document.getElementById('closeLetterButton');
+
+        const memoryLaneSection = document.getElementById('memoryLaneSection');
+        const revealMemoryButton = document.getElementById('revealMemoryButton');
+        const memoryItemsContainer = document.getElementById('memoryItemsContainer');
+
+        const grandFinaleContainer = document.getElementById('grandFinaleContainer');
+        const romanticIntroFinale = document.getElementById('romanticIntroFinale');
+        const anniversaryWish = document.getElementById('anniversaryWish');
+        const unveilPromiseButton = document.getElementById('unveilPromiseButton');
+        const finalRomanticMessage = document.getElementById('finalRomanticMessage');
+        const displayGfNameFinale = document.getElementById('displayGfNameFinale');
+        const hearts = document.querySelectorAll('.heart');
+
+        let correctGfName = ''; // To store the correct name entered
+        let memoryIndex = 0;
+
+        const memories = [
+            "<strong>Our First Meeting:</strong> That moment our eyes met, and my world changed forever. ✨",
+            "<strong>Our First Date:</strong> The butterflies, the laughter, the beginning of something magical. 💖",
+            "<strong>Our First 'I Love You':</strong> The most beautiful words, sealing our fate. 🥰",
+            "<strong>Shared Adventures:</strong> Every trip, every outing, creating irreplaceable memories. 🗺️",
+            "<strong>Overcoming Challenges:</strong> How we grew stronger together, proving our bond. 💪",
+            "<strong>Everyday Joys:</strong> The quiet moments, the silly jokes, the comfort of your presence. ☕",
+            "<strong>Future Dreams:</strong> All our plans, hopes, and dreams, eagerly waiting to unfold. 🏡",
+            "<strong>Our Everlasting Love:</strong> This journey, our love, forever and always. ♾️"
+        ];
+
+        // --- Step 1: Name Input ---
+        submitNameButton.addEventListener('click', () => {
+            const enteredName = gfNameInput.value.trim();
+            // IMPORTANT: Replace "Miss" with her actual name!
+            const expectedName = "Miss"; // Replace with your girlfriend's actual name
+            const yourNameInSignOff = "Your Love"; // Replace with your name for the letter and finale
+
+            if (enteredName.toLowerCase() === expectedName.toLowerCase()) {
+                correctGfName = enteredName; // Store the correct name
+                displayGfNameIntro.textContent = correctGfName; // Update intro with her name
+                displayGfNameLetter.textContent = correctGfName; // Update letter with her name
+                displayGfNameFinale.textContent = correctGfName; // Update finale with her name
+
+                // Replace your name in the letter dynamically
+                document.querySelector('.anniversary-letter-container .message').innerHTML =
+                    `With all my eternal love, Fi amanillah 👀<br>
+                    Your ${yourNameInSignOff}`;
+
+                // Update sender in the final message
+                document.querySelector('.final-romantic-message .author-finale').innerHTML =
+                    `With all my soul and an eternity of love, <br>
+                    Your ${yourNameInSignOff}`;
+
+
+                nameOverlay.style.opacity = '0';
+                nameOverlay.style.visibility = 'hidden';
+                setTimeout(() => {
+                    nameOverlay.classList.remove('active');
+                    nameOverlay.style.display = 'none'; // Completely remove after fade
+                    mainContent.classList.add('active'); // Activate main content
+                    introSection.classList.add('active'); // Show intro section
+                }, 500); // Match fade-out transition duration
+            } else {
+                errorMessage.classList.add('show');
+                gfNameInput.classList.add('error');
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                    gfNameInput.classList.remove('error');
+                }, 2000);
+            }
+        });
+
+        gfNameInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                submitNameButton.click();
+            }
+        });
+
+        // --- Step 2: Intro Section and Start Journey Button ---
+        startJourneyButton.addEventListener('click', () => {
+            anniversaryLetterContainer.classList.add('active');
+            nameOverlay.classList.add('active'); // Re-use overlay for letter popup
+            introSection.style.display = 'none'; // Hide intro after click
+        });
+
+        // --- Step 3: Anniversary Letter and Close Button ---
+        closeLetterButton.addEventListener('click', () => {
+            anniversaryLetterContainer.classList.add('closing');
+            nameOverlay.classList.remove('active'); // Hide overlay
+            setTimeout(() => {
+                anniversaryLetterContainer.classList.remove('active', 'closing');
+                anniversaryLetterContainer.style.display = 'none'; // Completely hide
+                memoryLaneSection.classList.add('active'); // Show memory lane section
+            }, 600); // Match closing animation duration
+        });
+
+        // --- Step 4: Memory Lane Interaction ---
+        revealMemoryButton.addEventListener('click', () => {
+            if (memoryIndex < memories.length) {
+                const memoryItemDiv = document.createElement('div');
+                memoryItemDiv.classList.add('memory-item');
+                memoryItemDiv.innerHTML = memories[memoryIndex];
+                memoryItemsContainer.appendChild(memoryItemDiv);
+
+                // Trigger animation by adding 'show' class after a slight delay
+                setTimeout(() => {
+                    memoryItemDiv.classList.add('show');
+                }, 50);
+
+                memoryIndex++;
+
+                if (memoryIndex === memories.length) {
+                    revealMemoryButton.textContent = "Our Forever Awaits! ✨";
+                    revealMemoryButton.disabled = true;
+                    setTimeout(() => {
+                        grandFinaleContainer.classList.add('active');
+                        setTimeout(() => { romanticIntroFinale.style.opacity = '1'; }, 500);
+                        setTimeout(() => { anniversaryWish.style.opacity = '1'; }, 1500);
+                        setTimeout(() => {
+                            unveilPromiseButton.style.opacity = '1';
+                            unveilPromiseButton.style.pointerEvents = 'auto';
+                        }, 2500);
+                    }, 1000); // Small delay after last memory appears
+                }
+            }
+        });
+
+        // --- Step 5: Grand Finale Reveal ---
+        unveilPromiseButton.addEventListener('click', () => {
+            unveilPromiseButton.style.opacity = '0';
+            unveilPromiseButton.style.pointerEvents = 'none'; // Disable button after click
+
+            // Fade in the deepest wish
+            setTimeout(() => {
+                finalRomanticMessage.style.opacity = '1';
+                finalRomanticMessage.style.transform = 'scale(1)';
+            }, 500);
+
+            // Activate sparkling hearts
+            hearts.forEach(heart => {
+                heart.classList.add('sparkle');
+            });
+        });
+
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            gfNameInput.focus(); // Focus on the input field
+        });
+
+    </script>
+</body>
+</html>
